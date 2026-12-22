@@ -491,6 +491,9 @@ var UBE_CONFIG = {
       var v = String(champs[j].value || '').trim();
       if (v) return v;
     }
+    // Reponse fixe declaree en champ cache (ex. reponse_1 = modele de la LP).
+    var hidden = form.querySelector('input[type="hidden"][name="reponse_' + num + '"]');
+    if (hidden) return String(hidden.value || '').trim();
     return '';
   }
   function numerosQuestions() {
