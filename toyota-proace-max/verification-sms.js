@@ -106,20 +106,20 @@
     var style = document.createElement('style');
     style.id = 'sms-verification-styles';
     style.textContent =
-      '.sms-verification{margin:10px 0 4px;font-size:14px;line-height:1.45}' +
+      '.sms-verification{margin:10px 0 4px;font-size:14px;line-height:1.45;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;box-sizing:border-box}' +
       '.sms-verification .sms-send,.sms-verification .sms-check{appearance:none;border:0;cursor:pointer;' +
         'border-radius:6px;padding:10px 16px;font-size:14px;font-weight:600;line-height:1}' +
       '.sms-verification .sms-send{background:#1b5fd9;color:#fff}' +
       '.sms-verification .sms-check{background:#eef3fb;color:#1b5fd9;border:1px solid #1b5fd9}' +
       '.sms-verification button[disabled]{opacity:.55;cursor:not-allowed}' +
-      '.sms-verification .sms-help{margin:6px 0 0;color:#5b6675;font-size:12.5px}' +
-      '.sms-verification .sms-code-wrap{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
+      '.sms-verification .sms-help{margin:0;flex:1 1 240px;color:rgba(255,255,255,.85);font-size:12.5px}' +
+      '.sms-verification .sms-code-wrap{margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1 1 100%}' +
       '.sms-verification .sms-code-wrap[hidden]{display:none}' +
       '.sms-verification .sms-code{width:170px;max-width:60vw;padding:10px 12px;border:1px solid #b9c2cf;' +
         'border-radius:6px;font-size:16px;letter-spacing:3px}' +
-      '.sms-verification .sms-message{margin:8px 0 0;min-height:1em}' +
-      '.sms-verification .sms-message.is-error{color:#c62828}' +
-      '.sms-verification .sms-message.is-success{color:#137333;font-weight:600}';
+      '.sms-verification .sms-message{margin:0;min-height:1em;flex:1 1 100%;color:#fff}' +
+      '.sms-verification .sms-message.is-error{color:#ffb3ab}' +
+      '.sms-verification .sms-message.is-success{color:#8be39a;font-weight:600}';
     document.head.appendChild(style);
   }
 
@@ -148,8 +148,12 @@
         '<button type="button" class="sms-check">Vérifier</button>' +
       '</div>' +
       '<p class="sms-message" role="status" aria-live="polite"></p>';
-    var phoneLabel = phone.closest ? phone.closest('label') : null;
-    (phoneLabel || phone).insertAdjacentElement('afterend', box);
+    // Place sous toute la ligne E-mail/Téléphone (et non après le champ
+    // seul) : dans un flex row, un frère du champ seul se retrouvait
+    // écrasé à droite du champ. La ligne entière sert d'ancre.
+    var phoneRow = phone.closest ? phone.closest('.line-1-form') : null;
+    var anchor = phoneRow || (phone.closest ? phone.closest('label') : null) || phone;
+    anchor.insertAdjacentElement('afterend', box);
 
     var sendButton = box.querySelector('.sms-send');
     var checkButton = box.querySelector('.sms-check');
